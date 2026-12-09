@@ -11,6 +11,7 @@ module.exports = {
     '<rootDir>/src/components/parent-module/__tests__/metadata.test.ts',
     '<rootDir>/src/components/child-module/__tests__/default-attrs.test.ts',
     '<rootDir>/src/components/d4-module/__tests__/conversion.test.ts',
+    '<rootDir>/divi-4/src/components/divi4-fullwidth-module/__tests__/registration.test.jsx',
   ],
   transform: {
     '^.+\\.[jt]sx?$': resolve(__dirname, 'babel-transformer.js'),

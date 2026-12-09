@@ -45,6 +45,7 @@ require D5_EXTENSION_EXAMPLE_MODULES_PATH . 'modules/Modules.php';
  */
 function d5_extension_example_module_initialize_d4_modules() {
 	require_once D5_EXTENSION_EXAMPLE_MODULES_PATH . 'divi-4/modules/Divi4Module/Divi4Module.php';
+	require_once D5_EXTENSION_EXAMPLE_MODULES_PATH . 'divi-4/modules/Divi4FullwidthModule/Divi4FullwidthModule.php';
 	require_once D5_EXTENSION_EXAMPLE_MODULES_PATH . 'divi-4/modules/Divi4OnlyModule/Divi4OnlyModule.php';
 }
 add_action( 'et_builder_ready', 'd5_extension_example_module_initialize_d4_modules' );

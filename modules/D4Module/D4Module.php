@@ -34,6 +34,11 @@ class D4Module implements DependencyInterface {
 	 * @return void
 	 */
 	public function load() {
+		add_filter(
+			'divi.moduleLibrary.conversion.moduleCollections',
+			[ self::class, 'add_fullwidth_conversion_alias' ]
+		);
+
 		$module_json_folder_path = D5_EXTENSION_EXAMPLE_MODULES_JSON_PATH . 'd4-module/';
 
 		add_action(
@@ -47,5 +52,25 @@ class D4Module implements DependencyInterface {
 				);
 			}
 		);
+	}
+
+	/**
+	 * Maps the legacy fullwidth shortcode to the existing D5 module.
+	 *
+	 * This collection entry does not register another block or inserter item.
+	 *
+	 * @param array $module_collections Registered conversion targets.
+	 *
+	 * @return array
+	 */
+	public static function add_fullwidth_conversion_alias( array $module_collections ): array {
+		if ( ! isset( $module_collections['example/d4-module'] ) ) {
+			return $module_collections;
+		}
+
+		$module_collections['example/d4-module-fullwidth']                = $module_collections['example/d4-module'];
+		$module_collections['example/d4-module-fullwidth']['d4Shortcode'] = 'd4_module_fullwidth';
+
+		return $module_collections;
 	}
 }
