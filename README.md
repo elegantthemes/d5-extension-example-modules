@@ -77,6 +77,8 @@ You can find the Divi 4 modules in the `divi-4/modules` folder. You can use thes
 ## Module Conversion
 You can find the module conversion process in the `src/components/d4-module` folder. You can use this process for your migration process. Also, maybe you need to convert the module attributes to new format. Most of will be done automatically.
 
+For a regular D4 module and its duplicate fullwidth variant, see the [Converting Fullwidth Module tutorial](https://dev.elegantthemes.com/docs/tutorials/module/intermediate/converting-module/converting-fullwidth-module/). The example keeps both legacy shortcode tags and converts them to one D5 module without a second D5 inserter entry.
+
 ## Module Icons
 You can find the module icons in the `src/icons` folder. You can use these icons for module icon. You can also add your own icons in this folder.
 

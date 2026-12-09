@@ -6,6 +6,8 @@
  */
 
 use ET\Builder\Tests\Config\TestCases\DiviWPUnitTest;
+use ET\Builder\Packages\Conversion\Conversion;
+use MEE\Modules\D4Module\D4Module;
 
 require_once dirname( __DIR__ ) . '/Support/D4ModuleTestSupport.php';
 
@@ -69,5 +71,45 @@ class D4ModuleConversionOutlineTest extends DiviWPUnitTest {
 		$this->assertNotFalse(
 			has_action( 'et_builder_ready', 'd5_extension_example_module_initialize_d4_modules' )
 		);
+	}
+
+	/**
+	 * Both legacy tags must use one D5 registration and conversion outline.
+	 *
+	 * @return void
+	 */
+	public function test_regular_and_fullwidth_shortcodes_convert_to_one_d5_module(): void {
+		$collections = Conversion::getModuleCollections();
+		$registry    = WP_Block_Type_Registry::get_instance();
+		$block_names = array_keys( $registry->get_all_registered() );
+		$converted   = [];
+
+		foreach ( [ 'd4_module', 'd4_module_fullwidth' ] as $slug ) {
+			$content = sprintf( '[%1$s title="Shared title" header_level="h3"]Shared content[/%1$s]', $slug );
+			$blocks  = parse_blocks( Conversion::convertShortcodeToGbFormat( Conversion::parseShortcode( $content, $collections ) ) );
+
+			$this->assertSame( 'example/d4-module', $blocks[0]['blockName'] );
+			$this->assertSame( 'Shared title', $blocks[0]['attrs']['title']['innerContent']['desktop']['value'] );
+			$this->assertSame( 'h3', $blocks[0]['attrs']['title']['decoration']['font']['font']['desktop']['value']['headingLevel'] );
+			$this->assertSame( 'Shared content', $blocks[0]['attrs']['content']['innerContent']['desktop']['value'] );
+			$converted[] = $blocks[0]['attrs'];
+		}
+
+		$this->assertSame( $converted[0], $converted[1] );
+		$this->assertSame( $block_names, array_keys( $registry->get_all_registered() ) );
+		$this->assertFalse( $registry->is_registered( 'example/d4-module-fullwidth' ) );
+		$this->assertSame( 'd4_module', $collections['example/d4-module']['d4Shortcode'] );
+		$this->assertSame( 'example/d4-module', $collections['example/d4-module-fullwidth']['name'] );
+	}
+
+	/**
+	 * An alias cannot make an unavailable target convertible.
+	 *
+	 * @return void
+	 */
+	public function test_fullwidth_alias_requires_the_regular_conversion_target(): void {
+		$collections = [ 'other/module' => [ 'name' => 'other/module', 'd4Shortcode' => 'other_module' ] ];
+
+		$this->assertSame( $collections, D4Module::add_fullwidth_conversion_alias( $collections ) );
 	}
 }
